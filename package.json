@@ -1,0 +1,32 @@
+{
+  "name": "torn-intel-cli",
+  "version": "0.1.0",
+  "description": "Agent-optimized (AXI) CLI for the Torn Intel public API",
+  "type": "module",
+  "bin": {
+    "torn-intel": "dist/bin/torn-intel.js"
+  },
+  "files": [
+    "dist/bin",
+    "dist/src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "postbuild": "node -e \"import('node:fs').then(({chmodSync}) => chmodSync('dist/bin/torn-intel.js', 0o755))\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test",
+    "verify": "npm run typecheck && npm test",
+    "prepack": "npm run build"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@toon-format/toon": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
